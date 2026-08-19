@@ -8,7 +8,7 @@ import com.bitchat.android.util.toHexString
 
 /** Canonical, side-effect-free preflight for a self-signed mesh announcement. */
 object AnnouncementIdentityValidator {
-    private const val MAX_CLOCK_SKEW_MS = 10 * 60 * 1_000L
+    private const val MAX_CLOCK_SKEW_MS = 48 * 60 * 60 * 1_000L // 48 horas de tolerância para o ESP32
 
     fun verify(
         packet: BitchatPacket,

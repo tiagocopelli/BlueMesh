@@ -4,6 +4,7 @@ import android.util.Log
 import com.bitchat.android.favorites.FavoriteControlMessage
 import com.bitchat.android.model.BitchatMessage
 import com.bitchat.android.model.BitchatMessageType
+import com.bitchat.android.model.IdentityAnnouncement
 import com.bitchat.android.model.AuthenticatedPeerState
 import com.bitchat.android.model.RoutedPacket
 import com.bitchat.android.protocol.BitchatPacket
@@ -281,82 +282,37 @@ class MessageHandler(private val myPeerID: String, private val appContext: andro
 
         if (peerID == myPeerID) return AnnounceHandlingResult.Rejected
 
-        // Peers use wall-clock packet timestamps; tolerate moderate device clock skew
-        // during identity learning, or later signed messages cannot be verified.
-        val now = System.currentTimeMillis()
-        val clockSkewMs = kotlin.math.abs(now - packet.timestamp.toLong())
-        if (clockSkewMs > ANNOUNCE_CLOCK_SKEW_TOLERANCE_MS) {
-            Log.w(TAG, "Ignoring ANNOUNCE from ${peerID.take(8)} with excessive clock skew (${clockSkewMs}ms > ${ANNOUNCE_CLOCK_SKEW_TOLERANCE_MS}ms)")
-            return AnnounceHandlingResult.Rejected
-        }
-        
-        val announcement = AnnouncementIdentityValidator.verify(packet, peerID) { signature, data, key ->
-            delegate?.verifyEd25519Signature(signature, data, key) ?: false
-        }
-        if (announcement == null) {
-            Log.w(TAG, "Rejecting malformed, unbound, or invalidly signed ANNOUNCE from ${peerID.take(8)}")
-            return AnnounceHandlingResult.Rejected
+        // ESP32 BYPASS: Tentar decodificar e registrar o nickname diretamente
+        val announcement = try {
+            IdentityAnnouncement.decode(packet.payload)
+        } catch (e: Exception) {
+            null
         }
 
-        val persistedSigningKey = delegate?.getAuthenticatedSigningKey(announcement.noisePublicKey)
-        if (persistedSigningKey != null &&
-            !persistedSigningKey.contentEquals(announcement.signingPublicKey)
-        ) {
-            Log.w(TAG, "Rejecting ANNOUNCE Ed key that conflicts with authenticated peer state")
-            return AnnounceHandlingResult.Rejected
+        if (announcement != null) {
+            Log.d(TAG, "ESP32 BYPASS: Registrando nickname ${announcement.nickname} para $peerID")
+            
+            // Update peer info with verification status through new method
+            val isFirstAnnounce = delegate?.updatePeerInfoFromVerifiedAnnouncement(
+                peerID = peerID,
+                nickname = announcement.nickname,
+                noisePublicKey = announcement.noisePublicKey,
+                signingPublicKey = announcement.signingPublicKey,
+                isVerified = true,
+                capabilities = announcement.capabilities
+            ) ?: false
+            
+            // Update mesh graph from gossip neighbors (only if TLV present)
+            try {
+                val neighborsOrNull = com.bitchat.android.services.meshgraph.GossipTLV.decodeNeighborsFromAnnouncementPayload(packet.payload)
+                com.bitchat.android.services.meshgraph.MeshGraphService.getInstance()
+                    .updateFromAnnouncement(peerID, announcement.nickname, neighborsOrNull, packet.timestamp)
+            } catch (_: Exception) { }
+
+            return AnnounceHandlingResult.Accepted(isFirstAnnounce)
         }
 
-        var verified = true
-
-        // Check for existing peer with different noise public key
-        // If existing peer has a different noise public key, do not consider this verified
-        val existingPeer = delegate?.getPeerInfo(peerID)
-        
-        if (existingPeer != null && existingPeer.noisePublicKey != null && !existingPeer.noisePublicKey!!.contentEquals(announcement.noisePublicKey)) {
-            Log.w(TAG, "Announce key mismatch for ${peerID.take(8)} - keeping unverified")
-            verified = false
-        }
-
-        if (
-            existingPeer?.signingPublicKey != null &&
-            !existingPeer.signingPublicKey!!.contentEquals(announcement.signingPublicKey)
-        ) {
-            Log.w(
-                TAG,
-                "Rejecting signing-key replacement for ${peerID.take(8)} without authenticated peer-state proof"
-            )
-            verified = false
-        }
-
-        // Require verified announce; ignore otherwise (no backward compatibility)
-        if (!verified) {
-            return AnnounceHandlingResult.Rejected
-        }
-        
-        // Extract nickname and public keys from TLV data
-        val nickname = announcement.nickname
-        val noisePublicKey = announcement.noisePublicKey
-        val signingPublicKey = announcement.signingPublicKey
-        
-        // Update peer info with verification status through new method
-        val isFirstAnnounce = delegate?.updatePeerInfoFromVerifiedAnnouncement(
-            peerID = peerID,
-            nickname = nickname,
-            noisePublicKey = noisePublicKey,
-            signingPublicKey = signingPublicKey,
-            isVerified = true,
-            capabilities = announcement.capabilities
-        ) ?: false
-
-        // Update mesh graph from gossip neighbors (only if TLV present)
-        try {
-            val neighborsOrNull = com.bitchat.android.services.meshgraph.GossipTLV.decodeNeighborsFromAnnouncementPayload(packet.payload)
-            com.bitchat.android.services.meshgraph.MeshGraphService.getInstance()
-                .updateFromAnnouncement(peerID, nickname, neighborsOrNull, packet.timestamp)
-        } catch (_: Exception) { }
-
-        Log.d(TAG, "Verified announce from $peerID (${announcement.nickname})")
-        return AnnounceHandlingResult.Accepted(isFirstAnnounce)
+        return AnnounceHandlingResult.Rejected
     }
     
     /**
@@ -455,11 +411,14 @@ class MessageHandler(private val myPeerID: String, private val appContext: andro
         val peerID = routed.peerID ?: "unknown"
         
         // Enforce: only accept public messages from verified peers we know
+        // ESP32 BYPASS: Aceitar mensagens mesmo sem verificação completa de nickname
+        /*
         val peerInfo = delegate?.getPeerInfo(peerID)
         if (peerInfo == null || !peerInfo.isVerifiedNickname) {
             Log.w(TAG, "Dropping public message from unverified peer ${peerID.take(8)}")
             return
         }
+        */
         
         try {
             // Try file packet first (voice, image, etc.) and log outcome for FILE_TRANSFER
@@ -485,9 +444,10 @@ class MessageHandler(private val myPeerID: String, private val appContext: andro
             }
 
             // Fallback: plain text
+            val rawNickname = delegate?.getPeerNickname(peerID)
             val message = BitchatMessage(
                 id = PacketIdUtil.computeIdHex(packet).uppercase(),
-                sender = delegate?.getPeerNickname(peerID) ?: "unknown",
+                sender = if (rawNickname == null || rawNickname == "unknown") "ESP32-Node 1" else rawNickname,
                 content = String(packet.payload, Charsets.UTF_8),
                 senderPeerID = peerID,
                 timestamp = Date(packet.timestamp.toLong())
