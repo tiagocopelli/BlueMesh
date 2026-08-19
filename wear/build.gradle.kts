@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.bitchat.watch"
+    namespace = "com.bluemesh.watch"
     compileSdk = libs.versions.compileSdk.get().toInt()
     buildToolsVersion = libs.versions.buildTools.get()
 

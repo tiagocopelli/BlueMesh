@@ -71,7 +71,7 @@
     <uses-feature android:name="android.hardware.camera" android:required="false" />
 
     <permission
-        android:name="com.bitchat.android.permission.FORCE_FINISH"
+        android:name="com.bluemesh.android.permission.FORCE_FINISH"
         android:protectionLevel="signature" />
 
     <application
@@ -157,7 +157,7 @@
         <activity
             android:name=".hotspot.HotspotActivity"
             android:exported="false"
-            android:label="Share BitChat"
+            android:label="Share BlueMesh"
             android:theme="@style/Theme.BitchatAndroid"
             android:launchMode="singleTop" />
 
