@@ -510,7 +510,7 @@
   <string name="debug_derived_p_fmt">P derivado: %1$s • máx. est. de elementos: %2$s</string>
   <string name="debug_direct_suffix"> • direto</string>
   <string name="debug_rssi_fmt">RSSI: %1$s</string>
-  <string name="debug_question_mark">?</string>
+  <string name="debug_question_mark">"?"</string>
   <string name="debug_role_server">Como servidor (nós hospedamos)</string>
   <string name="debug_role_client">Como cliente (nós conectamos)</string>
 
@@ -562,7 +562,7 @@
   <string name="permissions_header">Permissões</string>
   <string name="grant_permissions">Conceder Permissões</string>
   <string name="location_tracking_warning">O BlueMesh NÃO rastreia sua localização</string>
-  <string name="at_symbol">@</string>
+  <string name="at_symbol">"@"</string>
   <string name="cd_open_about">Abrir Sobre</string>
   <string name="channel_count_prefix"> · ⧉ </string>
   <string name="nobody_around">Ninguém por perto…</string>
@@ -570,10 +570,10 @@
   <string name="pan_zoom_instruction">Arraste para girar · Faça movimento de pinça para aplicar zoom · Toque para focar</string>
   <string name="select">Selecionar</string>
   <string name="type_a_message_placeholder">Digite uma mensagem…</string>
-  <string name="mention_suggestion_at">@%1$s</string>
+  <string name="mention_suggestion_at">"@%1$s"</string>
   <string name="mention">Mencionar</string>
   <string name="image_counter">%1$d / %2$d</string>
-  <string name="at_nickname">@%1$s</string>
+  <string name="at_nickname">"@%1$s"</string>
   <string name="version_prefix">V%1$s</string>
   <string name="hash_symbol">#</string>
   <string name="underscore">_</string>

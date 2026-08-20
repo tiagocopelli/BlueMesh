@@ -32,6 +32,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -186,9 +187,9 @@ internal fun AboutHero(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Icon(
-            imageVector = BitChatIcon,
+            painter = painterResource(R.drawable.logo_bluemesh),
             contentDescription = null,
-            tint = colorScheme.primary,
+            tint = Color.Unspecified,
             modifier = Modifier.size(64.dp)
         )
 

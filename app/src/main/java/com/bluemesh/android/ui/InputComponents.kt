@@ -683,9 +683,8 @@ fun MessageInput(
                                 }
                             )
                         } else {
-                            // No media in this context, so keep an inert send button rather than
-                            // leaving a hole where the action cluster should be.
-                            SendButton(isAccented = false, onSend = {}, enabled = false)
+                            // [Hidded Media Feature] - No media in this context, so hide everything
+                            // SendButton(isAccented = false, onSend = {}, enabled = false)
                         }
                     }
                 }

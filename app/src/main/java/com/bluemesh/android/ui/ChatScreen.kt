@@ -251,10 +251,7 @@ fun ChatScreen(viewModel: ChatViewModel) {
     }
 
     // Determine whether to show media buttons (only hide in geohash location chats)
-    val showMediaButtons = when {
-        currentChannel != null -> true
-        else -> selectedLocationChannel !is com.bluemesh.android.geohash.ChannelID.Location
-    }
+    val showMediaButtons = false // Hidded Media Features
 
     // Use WindowInsets to handle keyboard properly
     Box(

@@ -191,11 +191,11 @@ class OnboardingCoordinator(
     private fun showPartialPermissionWarning(permissions: Map<String, Boolean>) {
         val deniedPermissions = permissions.filter { !it.value }.keys
         val message = buildString {
-            append("Some permissions were denied:\n")
+            append("Algumas permissões foram negadas:\n")
             deniedPermissions.forEach { permission ->
                 append("- ${getPermissionDisplayName(permission)}\n")
             }
-            append("\nbitchat may not work properly without all permissions.")
+            append("\nO BlueMesh pode não funcionar corretamente sem todas as permissões.")
         }
         
         Log.w(TAG, "Partial permissions granted: $message")
@@ -213,11 +213,11 @@ class OnboardingCoordinator(
         
         if (deniedCritical.isNotEmpty()) {
             val message = buildString {
-                append("Critical permissions were denied. bitchat requires these permissions to function:\n")
+                append("Permissões críticas foram negadas. O BlueMesh requer estas permissões para funcionar:\n")
                 deniedCritical.keys.forEach { permission ->
                     append("- ${getPermissionDisplayName(permission)}\n")
                 }
-                append("\nPlease grant these permissions in Settings to use bitchat.")
+                append("\nPor favor, conceda estas permissões nas Configurações para usar o BlueMesh.")
             }
             
             Log.e(TAG, "Critical permissions denied: $deniedCritical")
@@ -268,11 +268,11 @@ class OnboardingCoordinator(
      */
     private fun getPermissionDisplayName(permission: String): String {
         return when {
-            permission.contains("BLUETOOTH") -> "Bluetooth/Nearby Devices"
-            permission.contains("BACKGROUND") -> "Background Location"
-            permission.contains("LOCATION") -> "Location (for Bluetooth scanning)"
-            permission.contains("NEARBY_WIFI") -> "Nearby Wi‑Fi Devices (for Wi‑Fi Aware)"
-            permission.contains("NOTIFICATION") -> "Notifications"
+            permission.contains("BLUETOOTH") -> "Bluetooth/Dispositivos Próximos"
+            permission.contains("BACKGROUND") -> "Localização em Segundo Plano"
+            permission.contains("LOCATION") -> "Localização (para busca Bluetooth)"
+            permission.contains("NEARBY_WIFI") -> "Dispositivos Wi‑Fi Próximos"
+            permission.contains("NOTIFICATION") -> "Notificações"
             else -> permission.substringAfterLast(".")
         }
     }

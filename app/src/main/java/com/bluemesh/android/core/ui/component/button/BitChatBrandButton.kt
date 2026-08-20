@@ -23,6 +23,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.bluemesh.android.core.ui.icon.BitChatIcon
+import androidx.compose.ui.res.painterResource
+import com.bluemesh.android.R
 import com.bluemesh.android.ui.rememberPressScale
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -81,9 +83,9 @@ fun BitChatBrandButton(
         contentAlignment = Alignment.Center
     ) {
         Icon(
-            imageVector = BitChatIcon,
+            painter = painterResource(R.drawable.logo_bluemesh),
             contentDescription = contentDescription,
-            tint = tint,
+            tint = Color.Unspecified,
             modifier = Modifier
                 .size(iconSize)
                 .scale(pressScale),
