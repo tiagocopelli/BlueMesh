@@ -29,21 +29,15 @@ enum class ChatUiMode {
  * Mirrors [ThemePreferenceManager].
  */
 object ChatUiModeManager {
-    private const val PREFS_NAME = "bitchat_settings"
-    private const val KEY_CHAT_UI_MODE = "chat_ui_mode"
-
     private val _modeFlow = MutableStateFlow(ChatUiMode.Bubbles)
     val modeFlow: StateFlow<ChatUiMode> = _modeFlow
 
     fun init(context: Context) {
-        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        val saved = prefs.getString(KEY_CHAT_UI_MODE, ChatUiMode.Bubbles.name)
-        _modeFlow.value = runCatching { ChatUiMode.valueOf(saved!!) }.getOrDefault(ChatUiMode.Bubbles)
+        // Force Bubbles mode regardless of saved preference
+        _modeFlow.value = ChatUiMode.Bubbles
     }
 
     fun set(context: Context, mode: ChatUiMode) {
-        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        prefs.edit().putString(KEY_CHAT_UI_MODE, mode.name).apply()
-        _modeFlow.value = mode
+        // No-op to prevent changes
     }
 }

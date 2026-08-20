@@ -16,7 +16,7 @@
     <string name="send_message">Enviar</string>
     <string name="show_commands">Mostrar comandos</string>
     <string name="back">Voltar</string>
-    <string name="people">Pessoas</string>
+    <string name="people">Dispositivos</string>
     <string name="channels">Canais</string>
     <string name="online_users">Usuários online</string>
     <string name="no_one_connected">Ninguém conectado</string>
@@ -92,7 +92,7 @@
     <string name="pick_image">Escolher imagem</string>
 
     <!-- Sobre -->
-    <string name="about_offline_mesh_title">Chat mesh offline</string>
+    <string name="about_offline_mesh_title">Mensagens rede mesh</string>
     <string name="about_offline_mesh_desc">Comunique diretamente via Bluetooth LE sem internet ou servidores. As mensagens são retransmitidas por dispositivos próximos para ampliar o alcance.</string>
     <string name="about_online_geohash_title">Canais geohash online</string>
     <string name="about_online_geohash_desc">Conecte-se com pessoas próximas através de canais baseados em geohash. Expanda a mesh por meio de relays públicos na internet.</string>
@@ -122,7 +122,7 @@
     <string name="about_last">Último: %1$s</string>
     <string name="about_emergency_title">Limpeza de dados de emergência</string>
     <string name="about_debug_settings">Configurações de depuração</string>
-    <string name="about_footer">Código aberto • Privacidade em primeiro lugar • Descentralizado</string>
+    <string name="about_footer">BlueMesh – Rede Bluetooth Mesh</string>
     <string name="close_plain">Fechar</string>
     <string name="cancel_lower">cancelar</string>
 
@@ -274,7 +274,7 @@
     <string name="setup_not_complete">Configuração não concluída</string>
     <string name="try_again">Tentar novamente</string>
     <string name="privacy_protected">Sua privacidade está protegida</string>
-    <string name="privacy_bullets">• sem rastreamento ou coleta de dados\n• chats mesh Bluetooth são totalmente offline</string>
+    <string name="privacy_bullets">• sem rastreamento ou coleta de dados\n• Mensagens Bluetooth Mesh são totalmente offline</string>
     <string name="permissions_header">Permissões</string>
     <string name="grant_permissions">Conceder permissões</string>
     <string name="location_tracking_warning">O BlueMesh NÃO rastreia sua localização</string>
@@ -330,8 +330,8 @@
     </plurals>
 
     <plurals name="people_count">
-        <item quantity="one">1 pessoa</item>
-        <item quantity="other">%d pessoas</item>
+        <item quantity="one">1 dispositivo</item>
+        <item quantity="other">%d dispositivos</item>
     </plurals>
 
   <plurals name="location_notes_title">

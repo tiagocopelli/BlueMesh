@@ -250,9 +250,9 @@ class DebugSettingsManager private constructor() {
         DebugPreferenceManager.setVerboseLogging(enabled)
         _verboseLoggingEnabled.value = enabled
         if (enabled) {
-            addDebugMessage(DebugMessage.SystemMessage("🔊 Verbose logging enabled"))
+            addDebugMessage(DebugMessage.SystemMessage("🔊 Log detalhado ativado"))
         } else {
-            addDebugMessage(DebugMessage.SystemMessage("🔇 Verbose logging disabled"))
+            addDebugMessage(DebugMessage.SystemMessage("🔇 Log detalhado desativado"))
         }
     }
     
@@ -260,7 +260,7 @@ class DebugSettingsManager private constructor() {
         DebugPreferenceManager.setGattServerEnabled(enabled)
         _gattServerEnabled.value = enabled
         addDebugMessage(DebugMessage.SystemMessage(
-            if (enabled) "🟢 GATT Server enabled" else "🔴 GATT Server disabled"
+            if (enabled) "🟢 Servidor GATT ativado" else "🔴 Servidor GATT desativado"
         ))
     }
     
@@ -268,7 +268,7 @@ class DebugSettingsManager private constructor() {
         DebugPreferenceManager.setGattClientEnabled(enabled)
         _gattClientEnabled.value = enabled
         addDebugMessage(DebugMessage.SystemMessage(
-            if (enabled) "🟢 GATT Client enabled" else "🔴 GATT Client disabled"
+            if (enabled) "🟢 Cliente GATT ativado" else "🔴 Cliente GATT desativado"
         ))
     }
     
@@ -276,58 +276,65 @@ class DebugSettingsManager private constructor() {
         DebugPreferenceManager.setPacketRelayEnabled(enabled)
         _packetRelayEnabled.value = enabled
         addDebugMessage(DebugMessage.SystemMessage(
-            if (enabled) "📡 Packet relay enabled" else "🚫 Packet relay disabled"
+            if (enabled) "📡 Retransmissão de pacotes ativada" else "🚫 Retransmissão de pacotes desativada"
         ))
     }
 
     fun setBleEnabled(enabled: Boolean) {
         DebugPreferenceManager.setBleEnabled(enabled)
         _bleEnabled.value = enabled
-        addDebugMessage(DebugMessage.SystemMessage(if (enabled) "🟢 BLE enabled" else "🔴 BLE disabled"))
+        addDebugMessage(DebugMessage.SystemMessage(if (enabled) "🟢 BLE ativado" else "🔴 BLE desativado"))
         try {
             com.bluemesh.android.service.MeshServiceHolder.meshService?.setBleTransportEnabled(enabled)
         } catch (_: Exception) { }
     }
 
     fun setWifiAwareEnabled(enabled: Boolean) {
-        DebugPreferenceManager.setWifiAwareEnabled(enabled)
-        _wifiAwareEnabled.value = enabled
-        addDebugMessage(DebugMessage.SystemMessage(if (enabled) "🟢 Wi‑Fi Aware enabled" else "🔴 Wi‑Fi Aware disabled"))
+        // [Hidded Wifi Feature] - Silent enable/disable, no log message
+        DebugPreferenceManager.setWifiAwareEnabled(false)
+        _wifiAwareEnabled.value = false
         try {
-            com.bluemesh.android.wifiaware.WifiAwareController.setEnabled(enabled)
+            com.bluemesh.android.wifiaware.WifiAwareController.setEnabled(false)
         } catch (_: Exception) { }
     }
 
     fun setWifiAwareVerbose(enabled: Boolean) {
-        DebugPreferenceManager.setWifiAwareVerbose(enabled)
-        _wifiAwareVerbose.value = enabled
-        addDebugMessage(DebugMessage.SystemMessage(if (enabled) "🔊 Wi‑Fi Aware verbose logging enabled" else "🔇 Wi‑Fi Aware verbose logging disabled"))
+        // [Hidded Wifi Feature]
+        DebugPreferenceManager.setWifiAwareVerbose(false)
+        _wifiAwareVerbose.value = false
     }
 
     fun setMaxConnectionsOverall(value: Int) {
         val clamped = value.coerceIn(1, 32)
         DebugPreferenceManager.setMaxConnectionsOverall(clamped)
         _maxConnectionsOverall.value = clamped
-        addDebugMessage(DebugMessage.SystemMessage("🔢 Max overall connections set to $clamped"))
+        addDebugMessage(DebugMessage.SystemMessage("🔢 Conexões máximas totais: $clamped"))
     }
 
     fun setMaxServerConnections(value: Int) {
         val clamped = value.coerceIn(1, 32)
         DebugPreferenceManager.setMaxConnectionsServer(clamped)
         _maxServerConnections.value = clamped
-        addDebugMessage(DebugMessage.SystemMessage("🖥️ Max server connections set to $clamped"))
+        addDebugMessage(DebugMessage.SystemMessage("🖥️ Conexões máximas do servidor: $clamped"))
     }
 
     fun setMaxClientConnections(value: Int) {
         val clamped = value.coerceIn(1, 32)
         DebugPreferenceManager.setMaxConnectionsClient(clamped)
         _maxClientConnections.value = clamped
-        addDebugMessage(DebugMessage.SystemMessage("📱 Max client connections set to $clamped"))
+        addDebugMessage(DebugMessage.SystemMessage("📱 Conexões máximas do cliente: $clamped"))
     }
     
     // MARK: - Debug Data Collection
     
     fun addDebugMessage(message: DebugMessage) {
+        // [Hidded Wifi Feature] - Filter out Wi-Fi related messages from console
+        if (message.content.contains("Wi‑Fi", ignoreCase = true) || 
+            message.content.contains("Wifi", ignoreCase = true) ||
+            message.content.contains("Aware", ignoreCase = true)) {
+            return
+        }
+
         if (!verboseLoggingEnabled.value && message !is DebugMessage.SystemMessage) {
             return // Only show system messages when verbose logging is disabled
         }
@@ -390,30 +397,30 @@ class DebugSettingsManager private constructor() {
         val clamped = value.coerceIn(10, 1000)
         DebugPreferenceManager.setSeenPacketCapacity(clamped)
         _seenPacketCapacity.value = clamped
-        addDebugMessage(DebugMessage.SystemMessage("🧩 max packets per sync set to $clamped"))
+        addDebugMessage(DebugMessage.SystemMessage("🧩 máx. pacotes por sincronização: $clamped"))
     }
 
     fun setGcsMaxBytes(value: Int) {
         val clamped = value.coerceIn(128, 1024)
         DebugPreferenceManager.setGcsMaxFilterBytes(clamped)
         _gcsMaxBytes.value = clamped
-        addDebugMessage(DebugMessage.SystemMessage("🌸 max GCS filter size set to $clamped bytes"))
+        addDebugMessage(DebugMessage.SystemMessage("🌸 tamanho máx. filtro GCS: $clamped bytes"))
     }
 
     fun setGcsFprPercent(value: Double) {
         val clamped = value.coerceIn(0.1, 5.0)
         DebugPreferenceManager.setGcsFprPercent(clamped)
         _gcsFprPercent.value = clamped
-        addDebugMessage(DebugMessage.SystemMessage("🎯 GCS FPR set to ${String.format("%.2f", clamped)}%"))
+        addDebugMessage(DebugMessage.SystemMessage("🎯 FPR alvo GCS: ${String.format("%.2f", clamped)}%"))
     }
     
     // MARK: - Debug Message Creation Helpers
     
     fun logPeerConnection(peerID: String, nickname: String, deviceID: String, isInbound: Boolean) {
         if (verboseLoggingEnabled.value) {
-            val direction = if (isInbound) "connected to our server" else "we connected as client"
+            val direction = if (isInbound) "conectou ao nosso servidor" else "conectamos como cliente"
             addDebugMessage(DebugMessage.PeerEvent(
-                "🔗 $nickname ($peerID) $direction via device $deviceID"
+                "🔗 $nickname ($peerID) $direction via dispositivo $deviceID"
             ))
         }
     }
@@ -421,7 +428,7 @@ class DebugSettingsManager private constructor() {
     fun logPeerDisconnection(peerID: String, nickname: String, deviceID: String) {
         if (verboseLoggingEnabled.value) {
             addDebugMessage(DebugMessage.PeerEvent(
-                "❌ $nickname ($peerID) disconnected from device $deviceID"
+                "❌ $nickname ($peerID) desconectado do dispositivo $deviceID"
             ))
         }
     }
@@ -429,9 +436,9 @@ class DebugSettingsManager private constructor() {
     fun logIncomingPacket(senderPeerID: String, senderNickname: String?, messageType: String, viaDeviceId: String?) {
         if (verboseLoggingEnabled.value) {
             val who = if (!senderNickname.isNullOrBlank()) "$senderNickname ($senderPeerID)" else senderPeerID
-            val routeInfo = if (!viaDeviceId.isNullOrBlank()) " via $viaDeviceId" else " (direct)"
+            val routeInfo = if (!viaDeviceId.isNullOrBlank()) " via $viaDeviceId" else " (direto)"
             addDebugMessage(DebugMessage.PacketEvent(
-                "📦 Received $messageType from $who$routeInfo"
+                "📦 Recebido $messageType de $who$routeInfo"
             ))
         }
     }
@@ -502,13 +509,13 @@ class DebugSettingsManager private constructor() {
                 // Relay: show [previousPeer] -> [nextPeer]
                 addDebugMessage(
                     DebugMessage.RelayEvent(
-                        "♻️ Relayed v$packetVersion $packetType by $senderLabel from $fromName (${fromPeerID ?: "?"}, $fromAddr) to $toName (${toPeerID ?: "?"}, $toAddr) with TTL $ttlStr$routeStr"
+                        "♻️ Retransmitido v$packetVersion $packetType por $senderLabel de $fromName (${fromPeerID ?: "?"}, $fromAddr) para $toName (${toPeerID ?: "?"}, $toAddr) com TTL $ttlStr$routeStr"
                     )
                 )
             } else {
                 addDebugMessage(
                     DebugMessage.PacketEvent(
-                        "📤 Sent v$packetVersion $packetType by $senderLabel to $toName (${toPeerID ?: "?"}, $toAddr) with TTL $ttlStr$routeStr"
+                        "📤 Enviado v$packetVersion $packetType por $senderLabel para $toName (${toPeerID ?: "?"}, $toAddr) com TTL $ttlStr$routeStr"
                     )
                 )
             }
@@ -544,13 +551,13 @@ class DebugSettingsManager private constructor() {
         val packetType = packet.type.toString()
         val packetVersion = packet.version
         val route = packet.route
-        val routeInfo = if (!route.isNullOrEmpty()) "routed: ${route.size} hops" else null
+        val routeInfo = if (!route.isNullOrEmpty()) "retransmitido: ${route.size} saltos" else null
 
         if (verboseLoggingEnabled.value) {
-            val resolvedNick = fromNickname ?: nicknameResolver?.invoke(fromPeerID) ?: "unknown"
-            val who = if (resolvedNick != "unknown") "$resolvedNick ($fromPeerID)" else fromPeerID
+            val resolvedNick = fromNickname ?: nicknameResolver?.invoke(fromPeerID) ?: "desconhecido"
+            val who = if (resolvedNick != "desconhecido") "$resolvedNick ($fromPeerID)" else fromPeerID
             val routeStr = if (routeInfo != null) " $routeInfo" else ""
-            addDebugMessage(DebugMessage.PacketEvent("📥 Incoming v$packetVersion $packetType from $who (${fromDeviceAddress ?: "?"})$routeStr"))
+            addDebugMessage(DebugMessage.PacketEvent("📥 Entrada v$packetVersion $packetType de $who (${fromDeviceAddress ?: "?"})$routeStr"))
         }
 
         emitVisualEvent(MeshVisualEvent.PacketActivity(fromPeerID))
@@ -587,9 +594,9 @@ class DebugSettingsManager private constructor() {
 
     fun logOutgoing(packetType: String, toPeerID: String?, toNickname: String?, toDeviceAddress: String?, previousHopPeerID: String? = null, packetVersion: UByte = 1u, routeInfo: String? = null) {
         if (verboseLoggingEnabled.value) {
-            val who = toNickname ?: toPeerID ?: "unknown"
+            val who = toNickname ?: toPeerID ?: "desconhecido"
             val routeStr = if (routeInfo != null) " $routeInfo" else ""
-            addDebugMessage(DebugMessage.PacketEvent("📤 Outgoing v$packetVersion $packetType to $who (${toPeerID ?: "?"}, ${toDeviceAddress ?: "?"})$routeStr"))
+            addDebugMessage(DebugMessage.PacketEvent("📤 Saída v$packetVersion $packetType para $who (${toPeerID ?: "?"}, ${toDeviceAddress ?: "?"})$routeStr"))
         }
         val now = System.currentTimeMillis()
         val visible = _debugSheetVisible.value
@@ -617,13 +624,13 @@ class DebugSettingsManager private constructor() {
     fun clearDebugMessages() {
         debugMessageQueue.clear()
         _debugMessages.value = emptyList()
-        addDebugMessage(DebugMessage.SystemMessage("🗑️ Debug messages cleared"))
+        addDebugMessage(DebugMessage.SystemMessage("🗑️ Console limpo"))
     }
     
     fun clearScanResults() {
         scanResultsQueue.clear()
         _scanResults.value = emptyList()
-        addDebugMessage(DebugMessage.SystemMessage("🗑️ Scan results cleared"))
+        addDebugMessage(DebugMessage.SystemMessage("🗑️ Resultados de busca limpos"))
     }
 }
 

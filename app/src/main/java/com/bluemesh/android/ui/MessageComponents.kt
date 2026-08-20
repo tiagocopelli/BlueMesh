@@ -758,6 +758,9 @@ internal fun TextMessageLayout(
         )
     }
     val isSelf = message.isFromSelf(currentUserNickname, myPeerId)
+    val authorColor = remember(message, isSelf, palette) {
+        if (isSelf) palette.accentOrange else colorForPeer(peerIdentityForMessage(message), palette)
+    }
     val haptic = LocalHapticFeedback.current
     val context = LocalContext.current
     val handleLongPress: () -> Unit = {
@@ -834,32 +837,51 @@ internal fun TextMessageLayout(
             )
         }
 
-        AnnotatedClickableText(
-            text = bodyText,
-            annotationTags = listOf("geohash_click", "url_click"),
-            onAnnotationClick = { tag, item ->
-                when (tag) {
-                    "geohash_click" -> {
-                        navigateToGeohash(context, item)
-                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        true
-                    }
+        val bodyModifier = if (isSelf) {
+            Modifier
+                .padding(start = 32.dp)
+                .background(
+                    authorColor.copy(alpha = 0.08f),
+                    RoundedCornerShape(8.dp)
+                )
+                .border(
+                    1.dp,
+                    authorColor.copy(alpha = 0.15f),
+                    RoundedCornerShape(8.dp)
+                )
+                .padding(horizontal = 8.dp, vertical = 4.dp)
+        } else {
+            Modifier
+        }
 
-                    "url_click" -> {
-                        openMessageUrl(context, item)
-                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        true
-                    }
+        Box(modifier = bodyModifier) {
+            AnnotatedClickableText(
+                text = bodyText,
+                annotationTags = listOf("geohash_click", "url_click"),
+                onAnnotationClick = { tag, item ->
+                    when (tag) {
+                        "geohash_click" -> {
+                            navigateToGeohash(context, item)
+                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            true
+                        }
 
-                    else -> false
-                }
-            },
-            onLongPress = handleLongPress,
-            fontFamily = BitchatFontFamily,
-            softWrap = true,
-            overflow = TextOverflow.Visible,
-            style = MessageBodyTextStyle.copy(color = colorScheme.onSurface),
-        )
+                        "url_click" -> {
+                            openMessageUrl(context, item)
+                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            true
+                        }
+
+                        else -> false
+                    }
+                },
+                onLongPress = handleLongPress,
+                fontFamily = BitchatFontFamily,
+                softWrap = true,
+                overflow = TextOverflow.Visible,
+                style = MessageBodyTextStyle.copy(color = colorScheme.onSurface),
+            )
+        }
     }
 }
 

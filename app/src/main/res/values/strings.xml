@@ -18,7 +18,7 @@
   <string name="send_message">Enviar</string>
   <string name="show_commands">Mostrar comandos</string>
   <string name="back">Voltar</string>
-  <string name="people">Pessoas</string>
+  <string name="people">Dispositivos</string>
   <string name="channels">Canais</string>
   <string name="online_users">Usuários Online</string>
   <string name="no_one_connected">Ninguém conectado</string>
@@ -188,7 +188,7 @@
   <string name="about_tor_connected">Conectado (%1$d%%)</string>
   <string name="about_tor_disconnected">Desconectado</string>
 
-  <string name="about_offline_mesh_title">Comunicação Offline</string>
+  <string name="about_offline_mesh_title">Mensagens rede mesh</string>
   <string name="about_offline_mesh_desc">Converse através de uma rede mesh Bluetooth sem internet e sem servidores. Mensagens são repassadas por dispositivos próximos para estender o alcance.</string>
   <string name="about_online_geohash_title">Canais Locais</string>
   <string name="about_online_geohash_desc">Os canais de geohash conectam você com pessoas próximas, estendendo a rede mesh por meio de retransmissores públicos.</string>
@@ -220,7 +220,7 @@
   <string name="about_last">Último: %1$s</string>
   <string name="about_emergency_title">Modo Pânico</string>
   <string name="about_debug_settings">Configurações de Depuração</string>
-  <string name="about_footer">Código Aberto • Privacidade Primeiro • Descentralizado</string>
+  <string name="about_footer">BlueMesh – Rede Bluetooth Mesh</string>
   <string name="close_plain">Fechar</string>
   <string name="cd_privacy_protected">Privacidade Protegida</string>
   <string name="cancel_lower">Cancelar</string>
@@ -637,8 +637,8 @@
   </plurals>
 
   <plurals name="people_count">
-    <item quantity="one">1 pessoa</item>
-    <item quantity="other">%d pessoas</item>
+    <item quantity="one">1 dispositivo</item>
+    <item quantity="other">%d dispositivos</item>
   </plurals>
 
   <string name="bluetooth_recommended">Bluetooth Recomendado</string>
