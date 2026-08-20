@@ -180,6 +180,7 @@ fun ChatScreen(viewModel: ChatViewModel) {
         buildingGeohash,
         nearbyNotesController,
     ) {
+        /* [Hidded Location Feature]
         nearbyNotesController.updateAvailability(
             locationEnabled = locationEnabled,
             locationAuthorized =
@@ -187,6 +188,7 @@ fun ChatScreen(viewModel: ChatViewModel) {
             buildingGeohash = buildingGeohash,
         )
         if (isMeshTimeline) nearbyNotesController.activate()
+        */
         onDispose {
             if (isMeshTimeline) nearbyNotesController.deactivate()
         }
@@ -359,6 +361,7 @@ fun ChatScreen(viewModel: ChatViewModel) {
                 }
             )
 
+            /* [Hidded Location Feature]
             if (showNotesStrip) {
                 NearbyNotesStrip(
                     noteCount = nearbyNotes.size,
@@ -371,6 +374,7 @@ fun ChatScreen(viewModel: ChatViewModel) {
                         },
                 )
             }
+            */
 
             // Input area - overlays the bottom of the conversation
         // Bridge file share from lower-level input to ViewModel
@@ -456,10 +460,12 @@ fun ChatScreen(viewModel: ChatViewModel) {
             onSidebarToggle = { viewModel.showMeshPeerList() },
             onShowAppInfo = { viewModel.showAppInfo() },
             onPanicClear = { viewModel.panicClearAllData() },
-            onLocationChannelsClick = { showLocationChannelsSheet = true },
+            onLocationChannelsClick = { /* showLocationChannelsSheet = true */ },
             onLocationNotesClick = {
+                /*
                 nearbyNotesController.reveal()
                 showLocationNotesSheet = true
+                */
             }
         )
 
@@ -532,14 +538,11 @@ fun ChatScreen(viewModel: ChatViewModel) {
         },
         showAppInfo = showAppInfo,
         onAppInfoDismiss = { viewModel.hideAppInfo() },
-        showLocationChannelsSheet = showLocationChannelsSheet,
-        onLocationChannelsSheetDismiss = { showLocationChannelsSheet = false },
-        onLocationNotesFromChannelsClick = {
-            showLocationChannelsSheet = false
-            showLocationNotesSheet = true
-        },
-        showLocationNotesSheet = showLocationNotesSheet,
-        onLocationNotesSheetDismiss = { showLocationNotesSheet = false },
+        showLocationChannelsSheet = false, // Hidded Location Feature
+        onLocationChannelsSheetDismiss = { },
+        onLocationNotesFromChannelsClick = { },
+        showLocationNotesSheet = false, // Hidded Location Feature
+        onLocationNotesSheetDismiss = { },
         showUserSheet = showUserSheet,
         onUserSheetDismiss = { 
             showUserSheet = false

@@ -153,7 +153,7 @@
   <string name="cd_pick_file">Escolher arquivo</string>
 
   <!-- About sheet -->
-  <string name="about_tagline">O chat do grupo paralelo</string>
+  <string name="about_tagline"></string>
 
   <!-- About sheet: tabs -->
   <string name="about_tab_info">Info</string>
@@ -558,7 +558,7 @@
   <string name="try_again">Tentar Novamente</string>
   <string name="open_settings">Abrir Configurações</string>
   <string name="privacy_protected">Sua Privacidade está Protegida</string>
-  <string name="privacy_bullets">• Sem rastreamento ou coleta de dados\n• Os chats de mesh Bluetooth são totalmente offline\n• Os chats Geohash usam a internet</string>
+  <string name="privacy_bullets">• Sem rastreamento ou coleta de dados\n• Os chats de mesh Bluetooth são totalmente offline</string>
   <string name="permissions_header">Permissões</string>
   <string name="grant_permissions">Conceder Permissões</string>
   <string name="location_tracking_warning">O BlueMesh NÃO rastreia sua localização</string>
@@ -574,7 +574,7 @@
   <string name="mention">Mencionar</string>
   <string name="image_counter">%1$d / %2$d</string>
   <string name="at_nickname">@%1$s</string>
-  <string name="version_prefix">v%1$s</string>
+  <string name="version_prefix">V%1$s</string>
   <string name="hash_symbol">#</string>
   <string name="underscore">_</string>
   <string name="progress_bar_brackets">[%1$s] %2$d%%</string>
@@ -632,8 +632,8 @@
 
   <!-- Plurals -->
   <plurals name="notification_and_more">
-    <item quantity="one">e %d mais</item>
-    <item quantity="other">e %d mais</item>
+    <item quantity="one">e %1$d mais</item>
+    <item quantity="other">e %1$d mais</item>
   </plurals>
 
   <plurals name="people_count">

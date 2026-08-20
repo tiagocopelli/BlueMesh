@@ -56,8 +56,9 @@ class BitchatApplication : Application() {
 
         // Initialize Wi‑Fi Aware controller with persisted default
         try {
-            val enabled = com.bluemesh.android.ui.debug.DebugPreferenceManager.getWifiAwareEnabled(false)
-            com.bluemesh.android.wifiaware.WifiAwareController.initialize(this, enabled)
+            // [Hidded Wifi Feature] Always false for now
+            // val enabled = com.bluemesh.android.ui.debug.DebugPreferenceManager.getWifiAwareEnabled(false)
+            com.bluemesh.android.wifiaware.WifiAwareController.initialize(this, false)
         } catch (_: Exception) { }
 
         // Initialize Geohash Registries for persistence

@@ -442,6 +442,7 @@ fun AboutSheet(
                         }
                     }
 
+                    /* [Hidded Language Feature]
                     item(key = "language") {
                         val selectedLanguageName = supportedLanguages
                             .firstOrNull { it.languageTag == selectedLanguageTag }
@@ -499,6 +500,7 @@ fun AboutSheet(
                             }
                         }
                     }
+                    */
 
                     // Settings Section - Unified Card with Toggles
                     item(key = "settings") {
@@ -558,6 +560,7 @@ fun AboutSheet(
                                         }
                                     )
 
+                                    /* [Hidded Location Feature]
                                     HorizontalDivider(
                                         modifier = Modifier.padding(start = 54.dp),
                                         thickness = 1.dp,
@@ -572,7 +575,9 @@ fun AboutSheet(
                                         checked = powEnabled,
                                         onCheckedChange = { PoWPreferenceManager.setPowEnabled(it) }
                                     )
+                                    */
 
+                                    /* [Hidded Tor Feature]
                                     HorizontalDivider(
                                         modifier = Modifier.padding(start = 54.dp),
                                         thickness = 1.dp,
@@ -607,6 +612,7 @@ fun AboutSheet(
                                             }
                                         } else null
                                     )
+                                    */
 
                                     HorizontalDivider(
                                         modifier = Modifier.padding(start = 56.dp),
@@ -962,6 +968,7 @@ fun AboutSheet(
                                     // replacement downloads or while metadata refreshes.
                                     val canShareAPK = shareableApk != null
 
+                                    /* [Hidded Wifi Feature]
                                     AnimatedVisibility(
                                         visible = canShareAPK,
                                         enter = fadeIn() + expandVertically(),
@@ -1076,6 +1083,7 @@ fun AboutSheet(
                                             )
                                         }
                                     }
+                                    */
 
                                 }
                             }
@@ -1096,6 +1104,7 @@ fun AboutSheet(
                         }
                     }
 
+                    /* [Hidded Location Feature]
                     // PoW Difficulty Slider (when enabled)
                     item(key = "pow_slider") {
                         val powEnabled by PoWPreferenceManager.powEnabled.collectAsState()
@@ -1171,7 +1180,9 @@ fun AboutSheet(
                             }
                         }
                     }
+                    */
 
+                    /* [Hidded Tor Feature]
                     // Tor Status (when enabled)
                     item(key = "tor_status") {
                         val torMode = remember { mutableStateOf(TorPreferenceManager.get(context)) }
@@ -1227,6 +1238,7 @@ fun AboutSheet(
                             }
                         }
                     }
+                    */
 
                     } // end Settings tab
 

@@ -1131,7 +1131,7 @@ private fun ConversationRow(
     var showActions by remember { mutableStateOf(false) }
     val liveIdentityIDs = conversation.identityAliases +
         listOfNotNull(conversation.connectedPeerID?.lowercase())
-    val isWifiAware = liveIdentityIDs.any(wifiAwareIdentityIDs::contains)
+    val isWifiAware = false // Hidded Wifi Feature
     val isDirect = liveIdentityIDs.any(directPeerIdentityIDs::contains) ||
         conversation.connectedPeerID?.let { peerID ->
             runCatching {
@@ -1457,7 +1457,7 @@ private fun PeerItem(
     peerID: String,
     displayName: String,
     isDirect: Boolean,
-    isWifiAware: Boolean = false,
+    isWifiAware: Boolean = false, // Hidded Wifi Feature
     isConnected: Boolean = true,
     isSelected: Boolean,
     isFavorite: Boolean,
@@ -1585,7 +1585,8 @@ private fun meshConnectionDescription(
     isDirect: Boolean
 ): String = stringResource(
     when {
-        isWifiAware -> R.string.cd_direct_wifi_aware
+        // [Hidded Wifi Feature]
+        // isWifiAware -> R.string.cd_direct_wifi_aware
         isDirect -> R.string.cd_direct_bluetooth
         else -> R.string.cd_routed_mesh
     }
@@ -1690,7 +1691,7 @@ fun PrivateChatSheet(
         ContactDirectory.resolve(peerID)
     }
     val activeMeshPeerID = contactResolution.meshPeerID
-    val isWifiAware = activeMeshPeerID in wifiAwareConnected.keys || peerID in wifiAwareConnected.keys
+    val isWifiAware = false // Hidded Wifi Feature
 
     // Start private chat when screen opens
     LaunchedEffect(peerID) {

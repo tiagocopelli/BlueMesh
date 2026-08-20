@@ -30,8 +30,8 @@ android {
         applicationId = "com.bluemesh.droid"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 38
-        versionName = "2.0.1"
+        versionCode = 1
+        versionName = "1.0"
         buildConfigField(
             "String",
             "GITHUB_RELEASE_CERT_SHA256",
@@ -39,6 +39,7 @@ android {
         )
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        resConfigs("pt-rBR")
         vectorDrawables {
             useSupportLibrary = true
         }

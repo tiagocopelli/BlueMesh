@@ -376,18 +376,22 @@ internal fun AboutHowToUseSection(modifier: Modifier = Modifier) {
             iconRes = R.drawable.ic_spec_person,
             text = stringResource(R.string.about_howto_nickname)
         )
+        /* [Hidded Location Feature]
         AboutInstructionRow(
             iconRes = R.drawable.ic_spec_globe,
             text = stringResource(R.string.about_howto_channels)
         )
+        */
         AboutInstructionRow(
             iconRes = R.drawable.ic_spec_people,
             text = stringResource(R.string.about_howto_people)
         )
+        /* [Hidded Location Feature]
         AboutInstructionRow(
             iconRes = R.drawable.ic_spec_bookmark_outline,
             text = stringResource(R.string.about_howto_bookmark)
         )
+        */
         AboutInstructionRow(
             iconRes = R.drawable.ic_spec_mention,
             text = stringResource(R.string.about_howto_mention)
@@ -419,11 +423,13 @@ internal fun AboutFeatureCard(modifier: Modifier = Modifier) {
             R.string.about_e2e_title,
             R.string.about_e2e_desc
         ),
+        /* [Hidded Location Feature]
         Triple(
             R.drawable.ic_spec_globe,
             R.string.about_online_geohash_title,
             R.string.about_online_geohash_desc
         ),
+        */
         Triple(
             R.drawable.ic_spec_eye_off,
             R.string.about_no_tracking_title,

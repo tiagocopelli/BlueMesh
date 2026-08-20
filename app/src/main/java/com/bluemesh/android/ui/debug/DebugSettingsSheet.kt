@@ -468,6 +468,7 @@ fun DebugSettingsSheet(
                                 manager.setBleEnabled(it)
                             })
                         }
+                        /* [Hidded Wifi Feature]
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Filled.Wifi, contentDescription = null, tint = Color(0xFF9C27B0))
                             Spacer(Modifier.width(8.dp))
@@ -497,6 +498,7 @@ fun DebugSettingsSheet(
                             Text("Wi‑Fi Aware verbose logging", fontFamily = BitchatFontFamily, modifier = Modifier.weight(1f))
                             Switch(checked = wifiAwareVerbose, onCheckedChange = { manager.setWifiAwareVerbose(it) })
                         }
+                        */
                     }
                 }
             }
@@ -760,6 +762,7 @@ fun DebugSettingsSheet(
                 }
             }
 
+            /* [Hidded Wifi Feature]
             // Wi‑Fi Aware controls and status
             item {
                 Surface(shape = RoundedCornerShape(12.dp), color = colorScheme.surfaceVariant.copy(alpha = 0.2f)) {
@@ -818,6 +821,7 @@ fun DebugSettingsSheet(
                     }
                 }
             }
+            */
 
             // Connected devices
             item {

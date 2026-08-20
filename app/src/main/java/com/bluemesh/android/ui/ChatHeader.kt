@@ -394,7 +394,8 @@ internal fun conversationTransportIcon(
     isDirect: Boolean
 ): Int = when {
     isReachedOverInternet -> R.drawable.ic_spec_globe
-    isWifiAware -> R.drawable.ic_spec_wifi
+    // [Hidded Wifi Feature]
+    // isWifiAware -> R.drawable.ic_spec_wifi
     isDirect -> R.drawable.ic_spec_bluetooth
     else -> R.drawable.ic_spec_routed
 }
@@ -786,6 +787,7 @@ private fun MainHeader(
                     }
                 }
 
+                /* [Hidded Location Feature]
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(0.dp)
@@ -801,6 +803,7 @@ private fun MainHeader(
                         showLabel = crowdingMode != HeaderCrowdingMode.IconOnlyLocationChannel
                     )
                 }
+                */
 
                 PeerCounter(
                     connectedPeers = connectedPeers.filter { it != viewModel.myPeerID },
