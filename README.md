@@ -1,5 +1,5 @@
 <p align="center">
-  <img width="256" height="256" alt="logo_bluemesh" src="https://raw.githubusercontent.com/tiagocopelli/BlueMesh/main/app/src/main/res/drawable/logo_bluemesh.png" />
+  <img width="256" height="256" alt="logo_bluemesh" src="https://github.com/tiagocopelli/BlueMesh/blob/main/app/src/main/res/drawable/logo_bluemesh.png" />
 </p>
 
 # 🌐 BlueMesh — Rede de Comunicação Descentralizada e Offline sobre BLE
