@@ -1,3 +1,7 @@
+<p align="center">
+  <img width="256" height="256" alt="logo_bluemesh" src="https://raw.githubusercontent.com/tiagocopelli/BlueMesh/main/app/src/main/res/drawable/logo_bluemesh.png" />
+</p>
+
 # 🌐 BlueMesh — Rede de Comunicação Descentralizada e Offline sobre BLE
 
 [![Android](https://img.shields.io/badge/Android-8.0%2B-green.svg?style=flat&logo=android)](https://developer.android.com)
