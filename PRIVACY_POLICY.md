@@ -1,1 +1,1 @@
-# BlueMesh Privacy Policy
+# BlueMesh
