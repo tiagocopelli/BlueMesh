@@ -397,8 +397,8 @@
   <string name="badge_recommended">Recomendado</string>
 
   <!-- People sheet -->
-  <string name="people_count_title">Pessoas (%1$d)</string>
-  <string name="section_people">Pessoas</string>
+  <string name="people_count_title">Dispositivos (%1$d)</string>
+  <string name="section_people">Dispositivos</string>
   <string name="section_on_location">Na localização</string>
   <string name="section_teleported_in">Teleportado(a)</string>
 
