@@ -1,114 +1,72 @@
 <p align="center">
-  <img width="256" height="256" alt="logo_bluemesh" src="https://github.com/tiagocopelli/BlueMesh/blob/main/app/src/main/res/drawable/logo_bluemesh.png" />
+  <img src="app/src/main/res/drawable/logo_bluemesh.png" width="144" alt="BlueMesh" />
 </p>
 
-# 🌐 BlueMesh
+# BlueMesh
 
-[![Android](https://img.shields.io/badge/Android-8.0%2B-green.svg?style=flat&logo=android)](https://developer.android.com)
-[![ESP32](https://img.shields.io/badge/ESP32-Arduino--Core-red.svg?style=flat&logo=espressif)](https://www.espressif.com)
-[![Python](https://img.shields.io/badge/Desktop-Python%203.12%2B%20%7C%20Flet-blue.svg?style=flat&logo=python)](https://flet.dev)
-[![License](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](LICENSE.md)
+Aplicativo experimental de mensagens por Bluetooth Low Energy (BLE), baseado no [BitChat para Android](https://github.com/permissionlesstech/bitchat-android). O objetivo é estudar a comunicação local entre dispositivos próximos e a integração de um ESP32 à rede de mensagens.
 
-O **BlueMesh** é um ecossistema de comunicação P2P (Peer-to-Peer) totalmente descentralizado e offline, desenvolvido para permitir a troca segura de mensagens, arquivos e comandos de automação entre **smartphones Android**, **dispositivos embarcados ESP32** e **computadores (PC)** por meio de **Bluetooth Low Energy (BLE)** sem depender de Internet, servidores centrais, roteadores ou operadoras de celular.
+A comunicação local por BLE pode ser experimentada sem acesso à internet. O código também inclui recursos de rede herdados do projeto original. O funcionamento offline de todas as funcionalidades não foi validado.
 
----
+## O que foi adaptado
 
-## 🚀 Principais Recursos
+- Identidade visual do BlueMesh, com logotipo e interface em azul.
+- Migração dos pacotes Kotlin para `com.bluemesh` e simplificação dos controles exibidos no celular.
+- Ajustes experimentais de compatibilidade com ESP32 na camada de comunicação.
 
-- 📡 **Comunicação 100% Offline (P2P Mesh):** Mensagens enviadas diretamente de rádio para rádio via Bluetooth Low Energy (BLE).
-- 🔁 **Roteamento Multi-Hop:** Cada dispositivo atua como um repetidor na malha, permitindo que a mensagem salte entre dispositivos por até **7 saltos** de distância.
-- 🔐 **Criptografia e Identidade de Ponta a Ponta:**
-  - **Identidade e Assinatura Digital:** Ed25519 (256 bits).
-  - **Chat Privado E2EE:** *Noise Protocol Framework* (troca de chaves X25519 + cifragem ChaCha20-Poly1305).
-  - **Canais Protegidos por Senha:** Derivação de chaves via Argon2id e cifragem AES-256-GCM.
-- 💡 **Integração com Hardware:** Módulos ESP32 integrados à malha podem acionar LEDs, relés e motores a partir de comandos de chat (ex: `@ESP32-Node 2 on`).
-- 🖥️ **Aplicação Desktop Multiplataforma (PC):** Aplicação em Python e Flet que utiliza um ESP32 conectado via USB como interface de rádio Bluetooth (Serial).
+A base de mensagens, os protocolos e o cliente de relógio vêm do BitChat. A integração experimental com ESP32 alterou verificações da implementação original. Use dados fictícios nos ensaios e evite conversas confidenciais nesta versão.
 
----
+## O que está disponível
 
-### 1. Aplicativo Android (`/app`)
-* **Linguagem:** Kotlin com interface declarativa em **Jetpack Compose (Material 3)**.
-* **Funções:** Gerenciamento do ciclo de vida BLE (GATT Server/Client), serviço em segundo plano (`MeshForegroundService`), criptografia Noise.
+| Componente | Conteúdo |
+| --- | --- |
+| [Android](app/) | Cliente Kotlin com Jetpack Compose. Requer Android 8.0 ou superior e BLE. |
+| [Wear OS](wear/) | Cliente para relógios a partir da API 33. Compartilha parte do código do celular por meio do Gradle. |
+| [Documentação](docs/) | Especificações técnicas e roteiros de teste da base original. |
+| [Ferramentas](tools/) | Scripts de compilação, verificação e preparação de versões. |
 
-### 2. Firmware Embarcado ESP32 (`/ESP32`)
-* **Plataforma:** Arduino IDE 2.x com biblioteca `esp32-sodium`.
-* **Funções:** Atua como Server da malha, responde a anúncios de presença e aciona pinos de GPIO.
+O firmware do ESP32 e o aplicativo desktop em Python não estão incluídos nesta versão do repositório. É possível começar o teste com dois celulares Android.
 
-### 3. Aplicação Desktop PC (`/tools` / Python)
-* **Tecnologia:** Python 3.12+, Flet UI, PySerial e PyNaCl.
-* **Funções:** Utiliza o ESP32 conectado via USB como modem de rádio Bluetooth, permitindo que computadores Windows/Linux participem da malha mesh como Server.
+## Compilação
 
----
+Use JDK 21 e Android SDK com a plataforma 37 e Build Tools 37.0.0. As versões estão no [catálogo do Gradle](gradle/libs.versions.toml). Abra a raiz do projeto no Android Studio ou execute os comandos abaixo na raiz do clone.
 
-## 🔒 Camada de Segurança e Protocolo
+### Windows · PowerShell
 
-| Função | Algoritmo / Especificação |
-| :--- | :--- |
-| **Identidade do Dispositivo** | Chave Pública Ed25519 (32 bytes) com ID derivado (SHA-256) |
-| **Assinatura do Pacote** | Ed25519 (64 bytes) com normalização de TTL |
-| **Criptografia Privada (E2EE)** | Noise Protocol Framework (X25519 + ChaCha20-Poly1305) |
-| **Canais com Senha** | Argon2id + AES-256-GCM |
-| **Proteção contra Replay** | Timestamp UTC + Cache de Deduplicação de Mensagens (10.000 itens) |
-| **Estrutura de Cabeçalho** | Pacote Binário Fixo (14 bytes V1 / 16 bytes V2) |
+```powershell
+.\gradlew.bat :app:assembleDebug
+.\gradlew.bat :wear:assembleDebug
+```
 
----
+### Linux e macOS
 
-## 🛠️ Como Compilar e Executar
-
-### 📱 1. Aplicativo Android
-**Requisitos:** Android Studio (API 26+ / Android 8.0+), JDK 21.
-
-```bash
-# Clonar o repositório
-git clone https://github.com/tiagocopelli/BlueMesh.git
-cd BlueMesh
-
-# Compilar o projeto Android
+```sh
 ./gradlew :app:assembleDebug
+./gradlew :wear:assembleDebug
 ```
 
-Instale o APK no dispositivo conectado:
-```bash
-adb install -r app/build/outputs/apk/debug/app-debug.apk
+O APK de depuração do celular fica em `app/build/outputs/apk/debug/app-debug.apk`. O módulo do relógio é opcional para o teste entre celulares.
+
+## Primeiro teste entre celulares
+
+1. Instale o APK de depuração em dois aparelhos de teste com BLE.
+2. Ative o Bluetooth, abra o aplicativo e conceda as permissões de descoberta e conexão solicitadas pelo Android.
+3. Escolha apelidos fictícios diferentes. Mantenha os aparelhos próximos e os aplicativos em primeiro plano.
+4. Desative o Wi-Fi e os dados móveis, mantendo o Bluetooth ligado. Envie uma mensagem curta de um aparelho e responda no outro.
+5. Confira se cada mensagem aparece uma vez no destinatário. Se falhar, revise as permissões e repita o teste com os aplicativos abertos.
+
+Esse teste verifica a comunicação direta. Para demonstrar encaminhamento em múltiplos saltos é preciso incluir um intermediário e isolar o enlace direto entre as pontas.
+
+## Verificação do projeto
+
+```sh
+./gradlew testDebugUnitTest lintDebug
 ```
 
----
+No Windows, substitua `./gradlew` por `.\gradlew.bat`. Os testes automatizados complementam os ensaios com dispositivos físicos.
 
-### ⚡ 2. Firmware ESP32
-**Requisitos:** Arduino IDE 2.x.
-1. Instale a placa **ESP32 por Espressif Systems** no Gerenciador de Placas.
-2. Selecione a placa: **ESP32 Dev Module**.
-3. Eschema de Partição: **Huge APP (3MB No OTA)** *(necessário devido às bibliotecas de criptografia)*.
-4. Abra o projeto `.ino` na pasta `ESP32/`, ajuste as credenciais do seu Wi-Fi (utilizado apenas quando liga para pegar o horário atual) e grave na placa.
+[Interface de conversa](app/src/main/java/com/bluemesh/android/ui/ChatScreen.kt) · [Serviço BLE](app/src/main/java/com/bluemesh/android/mesh/BluetoothMeshService.kt) · [Matriz de testes](docs/device-transport-test-matrix.md) · [Integração contínua](.github/workflows/android-build.yml)
 
----
+## Origem e licença
 
-### 💻 3. Aplicação Desktop (PC)
-**Requisitos:** Python 3.10+, cabo USB conectado ao ESP32.
-
-```bash
-# Entrar na pasta da aplicação desktop
-cd "BlueMesh PC"
-
-# Criar e ativar o ambiente virtual
-python -m venv venv
-.\venv\Scripts\activate
-
-# Instalar dependências
-pip install flet pyserial pynacl certifi
-
-# Executar a aplicação
-python BlueMesh_PC.py
-```
-
-#### Para gerar o executável (.exe):
-```bash
-pip install pyinstaller
-pyinstaller --onedir --noconsole --collect-all nacl --collect-all cffi --collect-all certifi --icon=logo.ico --add-data "assets;assets" BlueMesh_PC.py
-```
-*O executável pronto ficará dentro da pasta `dist/BlueMesh_PC/BlueMesh_PC.exe`.*
-
----
-
-## 📄 Licença
-
+Adaptação do BitChat Android. Consulte a [licença GNU GPL v3](LICENSE.md) incluída no projeto.

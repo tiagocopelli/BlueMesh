@@ -81,46 +81,46 @@ composeCompiler {
 // onboarding, nostr (except pure-Kotlin Bech32), net, geohash, wifi-aware, hotspot, voice
 // features, and the phone's foreground service.
 val sharedSourceIncludes = listOf(
-    "com/bitchat/android/protocol/**",
-    "com/bitchat/android/noise/**",
-    "com/bitchat/android/crypto/**",
-    "com/bitchat/android/identity/**",
-    "com/bitchat/android/mesh/**",
-    "com/bitchat/android/model/**",
-    "com/bitchat/android/sync/**",
-    "com/bitchat/android/favorites/**",
-    "com/bitchat/android/services/AppStateStore.kt",
-    "com/bitchat/android/services/ContactDirectory.kt",
-    "com/bitchat/android/services/ContactIdentityResolver.kt",
-    "com/bitchat/android/services/ConversationRepository.kt",
-    "com/bitchat/android/services/ConversationStorageCipher.kt",
-    "com/bitchat/android/services/PrivateMessageArrivalOrder.kt",
-    "com/bitchat/android/services/SeenMessageStore.kt",
-    "com/bitchat/android/services/VerificationService.kt",
-    "com/bitchat/android/services/meshgraph/**",
-    "com/bitchat/android/service/TransportBridgeService.kt",
-    "com/bitchat/android/nostr/Bech32.kt",
-    "com/bitchat/android/nostr/GeohashAliasRegistry.kt",
-    "com/bitchat/android/features/file/FileUtils.kt",
-    "com/bitchat/android/features/voice/**",
-    "com/bitchat/android/ui/debug/DebugSettingsManager.kt",
-    "com/bitchat/android/ui/debug/DebugPreferenceManager.kt",
-    "com/bitchat/android/ui/NotificationTextUtils.kt",
-    "com/bitchat/android/util/AppConstants.kt",
-    "com/bitchat/android/util/ByteArrayExtensions.kt",
-    "com/bitchat/android/util/ByteArrayWrapper.kt",
-    "com/bitchat/android/util/BinaryEncodingUtils.kt",
+    "com/bluemesh/android/protocol/**",
+    "com/bluemesh/android/noise/**",
+    "com/bluemesh/android/crypto/**",
+    "com/bluemesh/android/identity/**",
+    "com/bluemesh/android/mesh/**",
+    "com/bluemesh/android/model/**",
+    "com/bluemesh/android/sync/**",
+    "com/bluemesh/android/favorites/**",
+    "com/bluemesh/android/services/AppStateStore.kt",
+    "com/bluemesh/android/services/ContactDirectory.kt",
+    "com/bluemesh/android/services/ContactIdentityResolver.kt",
+    "com/bluemesh/android/services/ConversationRepository.kt",
+    "com/bluemesh/android/services/ConversationStorageCipher.kt",
+    "com/bluemesh/android/services/PrivateMessageArrivalOrder.kt",
+    "com/bluemesh/android/services/SeenMessageStore.kt",
+    "com/bluemesh/android/services/VerificationService.kt",
+    "com/bluemesh/android/services/meshgraph/**",
+    "com/bluemesh/android/service/TransportBridgeService.kt",
+    "com/bluemesh/android/nostr/Bech32.kt",
+    "com/bluemesh/android/nostr/GeohashAliasRegistry.kt",
+    "com/bluemesh/android/features/file/FileUtils.kt",
+    "com/bluemesh/android/features/voice/**",
+    "com/bluemesh/android/ui/debug/DebugSettingsManager.kt",
+    "com/bluemesh/android/ui/debug/DebugPreferenceManager.kt",
+    "com/bluemesh/android/ui/NotificationTextUtils.kt",
+    "com/bluemesh/android/util/AppConstants.kt",
+    "com/bluemesh/android/util/ByteArrayExtensions.kt",
+    "com/bluemesh/android/util/ByteArrayWrapper.kt",
+    "com/bluemesh/android/util/BinaryEncodingUtils.kt",
 )
 val sharedSourceExcludes = listOf(
-    "com/bitchat/android/model/FileSharingManager.kt",
+    "com/bluemesh/android/model/FileSharingManager.kt",
     // Legacy phone monolith and Wi-Fi Aware multiplexer; the watch composes its own service
     // (MeshCore-style) in M2 instead of reusing these.
-    "com/bitchat/android/mesh/BluetoothMeshService.kt",
-    "com/bitchat/android/mesh/UnifiedMeshService.kt",
+    "com/bluemesh/android/mesh/BluetoothMeshService.kt",
+    "com/bluemesh/android/mesh/UnifiedMeshService.kt",
     // Phone permission policy additionally requires location (legacy BLE); the watch app
     // declares Bluetooth permissions only, so it ships its own same-FQN variant in
     // wear/src/main (Bluetooth-only check).
-    "com/bitchat/android/mesh/BluetoothPermissionManager.kt",
+    "com/bluemesh/android/mesh/BluetoothPermissionManager.kt",
 )
 
 val syncSharedAppSources = tasks.register<Sync>("syncSharedAppSources") {
@@ -137,16 +137,16 @@ val syncSharedAppSources = tasks.register<Sync>("syncSharedAppSources") {
 val syncSharedAppTests = tasks.register<Sync>("syncSharedAppTests") {
     from("../app/src/test/java") {
         include(
-            "com/bitchat/android/protocol/**",
-            "com/bitchat/android/crypto/**",
-            "com/bitchat/android/mesh/**",
+            "com/bluemesh/android/protocol/**",
+            "com/bluemesh/android/crypto/**",
+            "com/bluemesh/android/mesh/**",
         )
     }
     from("../app/src/test/kotlin") {
         include(
             "android/**",
-            "com/bitchat/android/mesh/**",
-            "com/bitchat/FileTransferTest.kt",
+            "com/bluemesh/android/mesh/**",
+            "com/bluemesh/FileTransferTest.kt",
         )
     }
     into(layout.buildDirectory.dir("sharedTestSrc"))
